@@ -80,16 +80,19 @@ pass 'git, git-lfs and sqlite3 are installed'
 for script in "$LIB"/*.sh "$SERVICE_RUN"; do bash -n "$script"; done
 pass 'the shell scripts parse'
 
-# The mapping names every variable the application reads. A release that renames or drops one fails
-# here, which is the moment to adjust env-map.json, not after the update reached a Home Assistant.
-# The certificate switch is handled by the start script instead of the application.
+# Confirm that each app-owned option is present in the bundled server. The app uses shared helpers
+# such as envFlag('NAME'), so matching only `env.NAME` misses valid settings after bundling. These
+# three switches belong to this Home Assistant wrapper and are intentionally absent from the app.
 missing=()
 while IFS= read -r name; do
-  [[ "$name" == GITEA_SKIP_TLS_VERIFY ]] && continue
-  grep -rqE "env(\.|\[[\"'\`])${name}\b" "$APP_DIR/dist" || missing+=("$name")
+  case "$name" in
+    GITEA_SKIP_TLS_VERIFY|GITEA_REPAIR_PROGRESS_INTERVAL|GITEA_REPAIR_REQUEST_TIMEOUT_MS) continue ;;
+  esac
+  grep -rqF -- "$name" "$APP_DIR/dist" || missing+=("$name")
 done < <(jq -r '.[][1]' "$ENV_MAP" | sort -u)
 ((${#missing[@]} == 0)) || fail "the application no longer reads: ${missing[*]}"
-pass "the application reads all $(jq length "$ENV_MAP") variables of the option map"
+app_map_count="$(jq '[.[][1] | select(. != "GITEA_SKIP_TLS_VERIFY" and . != "GITEA_REPAIR_PROGRESS_INTERVAL" and . != "GITEA_REPAIR_REQUEST_TIMEOUT_MS")] | length' "$ENV_MAP")"
+pass "the application reads all $app_map_count app-owned variables of the option map"
 
 # ---- from options to environment ------------------------------------------------------------
 
