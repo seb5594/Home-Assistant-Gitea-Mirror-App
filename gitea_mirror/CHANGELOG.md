@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.68.3
+
+* 📦 Update raylabshq/gitea-mirror to 3.68.3 (was 3.68.1).
+
 ## 3.68.1
 
 * 📦 Update raylabshq/gitea-mirror to 3.68.1 (was 3.63.0).
