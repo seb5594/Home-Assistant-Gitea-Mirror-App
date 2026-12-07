@@ -18,19 +18,19 @@ FROM ${BUILD_FROM}
 # application shells out to (pre-sync backups, push targets, LFS). bun needs the C++ runtime.
 # Replaced unavailable Alpine pin: git=2.54.0-r0
 RUN apk add --no-cache \
-    # renovate: datasource=repology depName=alpine_3_24/libstdc++
-    libstdc++=15.2.0-r5 \
-    # renovate: datasource=repology depName=alpine_3_24/libgcc
-    libgcc=15.2.0-r5 \
-    # renovate: datasource=repology depName=alpine_3_24/git
-    git=2.54.1-r0 \
-    # renovate: datasource=repology depName=alpine_3_24/git-lfs
-    git-lfs=3.7.1-r2 \
-    # renovate: datasource=repology depName=alpine_3_24/sqlite
-    sqlite=3.53.4-r0 \
-    # renovate: datasource=repology depName=alpine_3_24/curl
+    # renovate: datasource=repology depName=alpine_3_25/libstdc++
+    libstdc++=15.2.0-r9 \
+    # renovate: datasource=repology depName=alpine_3_25/libgcc
+    libgcc=15.2.0-r9 \
+    # renovate: datasource=repology depName=alpine_3_25/git
+    git=2.56.1-r0 \
+    # renovate: datasource=repology depName=alpine_3_25/git-lfs
+    git-lfs=3.8.1-r1 \
+    # renovate: datasource=repology depName=alpine_3_25/sqlite
+    sqlite=3.54.1-r0 \
+    # renovate: datasource=repology depName=alpine_3_25/curl
     curl=8.23.0-r0 \
-    # renovate: datasource=repology depName=alpine_3_24/jq
+    # renovate: datasource=repology depName=alpine_3_25/jq
     jq=1.8.2-r0 \
     && git lfs install --system \
     && addgroup -S -g 1001 gitea-mirror \
