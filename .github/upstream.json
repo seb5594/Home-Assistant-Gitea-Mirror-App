@@ -1,4 +1,8 @@
 {
   "versionArgument": "GITEA_MIRROR_VERSION",
-  "majorUpdates": "approval"
+  "majorUpdates": "approval",
+  "releaseNotes": {
+    "repository": "RayLabsHQ/gitea-mirror",
+    "tagPattern": "v{version}"
+  }
 }
