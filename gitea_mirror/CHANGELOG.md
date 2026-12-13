@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.82.0
+
+* 📦 Update raylabshq/gitea-mirror to 3.82.0 (was 3.78.3).
+
+* Original upstream changelog: [upstream release](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.82.0)
+
 ## 3.78.3
 
 * 📦 Update raylabshq/gitea-mirror to 3.78.3 (was 3.77.0).
