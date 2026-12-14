@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.84.1
+
+* 📦 Update raylabshq/gitea-mirror to 3.84.1 (was 3.82.0).
+
+<details>
+<summary>Original upstream changelog</summary>
+
+## Fixes
+
+- **A failed page is tried once more** (#784, thanks @zwimer). With the larger pages of v3.84.0, a busy Gitea can take a page close to a proxy's timeout, and a page that failed stopped that step for the repository until the next sync. A page from the destination or from a Gitea or Forgejo source that times out, loses its connection or gets a server error is now read again after 10 seconds. Pages from Gitea and Forgejo sources also get a minute to answer instead of 30 seconds.
+
+## Notes
+
+- No database migrations.
+
+As always, back up your Gitea before upgrading.
+
+**Full changelog**: https://github.com/RayLabsHQ/gitea-mirror/compare/v3.84.0...v3.84.1
+
+Source: [upstream release](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.84.1)
+</details>
+
 ## 3.82.0
 
 * 📦 Update raylabshq/gitea-mirror to 3.82.0 (was 3.78.3).
