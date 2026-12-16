@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.85.0
+
+* 📦 Update raylabshq/gitea-mirror to 3.85.0 (was 3.84.1).
+
+<details>
+<summary>Original upstream changelog</summary>
+
+## Features
+
+- **Sync on push** (#802, thanks @simonjohansson). Mirrors of GitHub repositories can now update seconds after a push instead of waiting for the next scheduled sync. Set `GITHUB_WEBHOOK_SECRET`, make `/api/webhooks/github` reachable from GitHub, and add a webhook with the same secret to the organization or repository. A push syncs the code, with the force-push check; issues, releases and the rest still come with the schedule. A push that arrives while the repository is syncing adds one more sync after that run. The **Sync on push** pill on the **Automatic Syncing** card shows whether it is on and the address to give GitHub. See [Sync on push](https://gitea-mirror.raylabs.io/docs/configuration/#sync-on-push).
+
+## Notes
+
+- No database migrations.
+- `GITHUB_WEBHOOK_SECRET` is new and optional. Without it, `/api/webhooks/github` answers 404.
+
+As always, back up your Gitea before upgrading.
+
+**Full changelog**: https://github.com/RayLabsHQ/gitea-mirror/compare/v3.84.1...v3.85.0
+
+Source: [upstream release](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.85.0)
+</details>
+
 ## 3.84.1
 
 * 📦 Update raylabshq/gitea-mirror to 3.84.1 (was 3.82.0).
