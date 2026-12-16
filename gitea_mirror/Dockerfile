@@ -27,7 +27,7 @@ RUN apk add --no-cache \
     # renovate: datasource=repology depName=alpine_3_25/git-lfs
     git-lfs=3.8.1-r1 \
     # renovate: datasource=repology depName=alpine_3_25/sqlite
-    sqlite=3.54.1-r0 \
+    sqlite=3.54.1-r1 \
     # renovate: datasource=repology depName=alpine_3_25/curl
     curl=8.23.0-r0 \
     # renovate: datasource=repology depName=alpine_3_25/jq
