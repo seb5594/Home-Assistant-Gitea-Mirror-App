@@ -16,22 +16,30 @@ FROM ${BUILD_FROM}
 
 # Alpine's busybox is built without the httpd applet and sqlite3; git and git-lfs are what the
 # application shells out to (pre-sync backups, push targets, LFS). bun needs the C++ runtime.
-# Replaced unavailable Alpine pin: git=2.54.0-r0
+# APK resolves package versions from BUILD_FROM's repositories, keeping them aligned with its Alpine release.
+# Previous git pin (disabled): git=2.54.0-r0
 RUN apk add --no-cache \
-    # renovate: datasource=repology depName=alpine_3_25/libstdc++
-    libstdc++=15.2.0-r9 \
-    # renovate: datasource=repology depName=alpine_3_25/libgcc
-    libgcc=15.2.0-r9 \
-    # renovate: datasource=repology depName=alpine_3_25/git
-    git=2.56.1-r0 \
-    # renovate: datasource=repology depName=alpine_3_25/git-lfs
-    git-lfs=3.8.1-r1 \
-    # renovate: datasource=repology depName=alpine_3_25/sqlite
-    sqlite=3.54.1-r1 \
-    # renovate: datasource=repology depName=alpine_3_25/curl
-    curl=8.24.0-r0 \
-    # renovate: datasource=repology depName=alpine_3_25/jq
-    jq=1.8.2-r0 \
+    # Disabled Renovate marker (inactive): datasource=repology depName=alpine_3_25/libstdc++
+    # Disabled package version: libstdc++=15.2.0-r9
+    libstdc++ \
+    # Disabled Renovate marker (inactive): datasource=repology depName=alpine_3_25/libgcc
+    # Disabled package version: libgcc=15.2.0-r9
+    libgcc \
+    # Disabled Renovate marker (inactive): datasource=repology depName=alpine_3_25/git
+    # Disabled package version: git=2.56.1-r0
+    git \
+    # Disabled Renovate marker (inactive): datasource=repology depName=alpine_3_25/git-lfs
+    # Disabled package version: git-lfs=3.8.1-r1
+    git-lfs \
+    # Disabled Renovate marker (inactive): datasource=repology depName=alpine_3_25/sqlite
+    # Disabled package version: sqlite=3.54.1-r1
+    sqlite \
+    # Disabled Renovate marker (inactive): datasource=repology depName=alpine_3_25/curl
+    # Disabled package version: curl=8.24.0-r0
+    curl \
+    # Disabled Renovate marker (inactive): datasource=repology depName=alpine_3_25/jq
+    # Disabled package version: jq=1.8.2-r0
+    jq \
     && git lfs install --system \
     && addgroup -S -g 1001 gitea-mirror \
     && adduser -S -D -H -u 1001 -G gitea-mirror -h /data/home gitea-mirror
