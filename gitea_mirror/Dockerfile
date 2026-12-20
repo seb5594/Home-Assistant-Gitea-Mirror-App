@@ -1,16 +1,36 @@
 ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
 
-# The official image holds the application: the compiled web interface, its dependencies and the
-# database migrations. Only those files are taken from it. The Debian system underneath is not,
-# because the app is meant to run on the Home Assistant base image with bashio and s6-overlay.
+# Keep the upstream OCI tag as the release feed for the shared follower and Renovate.
+# The same version is a Git tag: from 3.88.0 the OCI image no longer contains the JS layout
+# required by the Supervisor ingress wrapper, so build release sources instead.
 # renovate: datasource=docker depName=ghcr.io/raylabshq/gitea-mirror
-ARG GITEA_MIRROR_VERSION=v3.87.0
-# The runtime in its Alpine (musl) build; upstream runs on the same bun release.
+ARG GITEA_MIRROR_VERSION=v3.88.0
+# Build and run with the same Alpine (musl) Bun.
 # renovate: datasource=docker depName=docker.io/oven/bun
 ARG BUN_VERSION=1.5.0-alpine
 
-FROM ghcr.io/raylabshq/gitea-mirror:${GITEA_MIRROR_VERSION} AS gitea-mirror
 FROM docker.io/oven/bun:${BUN_VERSION} AS bun
+
+FROM bun AS gitea-mirror
+ARG GITEA_MIRROR_VERSION
+WORKDIR /app
+ADD https://github.com/RayLabsHQ/gitea-mirror.git#${GITEA_MIRROR_VERSION} .
+RUN bun install --frozen-lockfile \
+    && bun run build \
+    && mkdir -p dist/scripts \
+    && for script in scripts/*.ts; do \
+         if [ "$script" != scripts/runtime-server.ts ]; then \
+           name="${script##*/}"; \
+           bun build "$script" --target=bun --outfile="dist/scripts/${name%.ts}.js" || exit 1; \
+         fi; \
+       done \
+    && rm -rf node_modules \
+    && bun install --production --omit=peer --frozen-lockfile \
+    && test -s dist/server/entry.mjs \
+    && test -s dist/scripts/startup-env-config.js \
+    && test -s dist/scripts/startup-recovery.js \
+    && test -d drizzle \
+    && test -d node_modules
 
 FROM ${BUILD_FROM}
 
@@ -69,7 +89,7 @@ ENV NODE_ENV=production \
     DATABASE_URL=file:data/gitea-mirror.db
 
 # Replaced independent app version: ARG BUILD_VERSION=1.0.0-alpha.6
-ARG BUILD_VERSION=3.87.0
+ARG BUILD_VERSION=3.88.0
 ARG BUILD_ARCH=amd64
 RUN mkdir -p /etc/gitea-mirror && echo "${BUILD_VERSION}" >/etc/gitea-mirror/version
 LABEL io.hass.version="${BUILD_VERSION}" \

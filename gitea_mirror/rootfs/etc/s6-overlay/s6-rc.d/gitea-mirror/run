@@ -59,9 +59,8 @@ run_startup_task() {
 }
 
 # run_startup_tasks
-# The official image runs these at every start: write the configuration from the environment,
-# resume interrupted jobs and repair the state of mirrors. On the very first start there is
-# nothing to resume or repair, which saves three runs of the runtime.
+# Apply configuration from the environment and resume interrupted jobs. On the first
+# start there is no existing account or job to recover.
 run_startup_tasks() {
   if [[ ! -s "$DATABASE" ]]; then
     log_info "First start: the database is created now."
@@ -71,7 +70,6 @@ run_startup_tasks() {
     run_startup_task "Applying the options to the configuration" startup-env-config
   fi
   run_startup_task "Recovery of interrupted jobs" startup-recovery --timeout=30000
-  run_startup_task "Repair of mirror states" repair-mirrored-repos --startup
 }
 
 # watch_first_account

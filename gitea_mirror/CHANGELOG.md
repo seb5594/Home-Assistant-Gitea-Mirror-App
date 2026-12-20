@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.88.0
+
+* Build the upstream release from source with Bun 1.5.0 to preserve the JavaScript entrypoint and dependencies required by Home Assistant Ingress.
+* Keep the Home Assistant base and repository-resolved APK packages; remove the obsolete mirror-state repair startup command.
+
+Source: [upstream release](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.88.0).
+
 ## 3.87.0
 
 * 📦 Update raylabshq/gitea-mirror to 3.87.0 (was 3.85.0).
