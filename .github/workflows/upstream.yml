@@ -5,9 +5,8 @@ name: Follow upstream releases
 # (see .scripts/upstream.py in the engine), then explicitly starts the release pipeline.
 
 on:
-  schedule:
-    - cron: '41 4 * * *'
-  workflow_dispatch:
+  # Scheduled and manual release following are paused while issue #24 is reviewed.
+  # Keep the separate Renovate PR version-sync trigger active.
   pull_request:
     branches: [dev, main]
 
