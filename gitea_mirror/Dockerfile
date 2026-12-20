@@ -7,7 +7,7 @@ ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
 ARG GITEA_MIRROR_VERSION=v3.87.0
 # The runtime in its Alpine (musl) build; upstream runs on the same bun release.
 # renovate: datasource=docker depName=docker.io/oven/bun
-ARG BUN_VERSION=1.4.5-alpine
+ARG BUN_VERSION=1.5.0-alpine
 
 FROM ghcr.io/raylabshq/gitea-mirror:${GITEA_MIRROR_VERSION} AS gitea-mirror
 FROM docker.io/oven/bun:${BUN_VERSION} AS bun
