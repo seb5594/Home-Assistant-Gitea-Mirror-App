@@ -14,7 +14,8 @@ FROM docker.io/oven/bun:${BUN_VERSION} AS bun
 FROM bun AS gitea-mirror
 ARG GITEA_MIRROR_VERSION
 WORKDIR /app
-ADD https://github.com/RayLabsHQ/gitea-mirror.git#${GITEA_MIRROR_VERSION} .
+RUN apk add --no-cache git \
+    && git clone --depth 1 --branch "${GITEA_MIRROR_VERSION}" https://github.com/RayLabsHQ/gitea-mirror.git .
 RUN bun install --frozen-lockfile \
     && bun run build \
     && mkdir -p dist/scripts \
@@ -89,7 +90,7 @@ ENV NODE_ENV=production \
     DATABASE_URL=file:data/gitea-mirror.db
 
 # Replaced independent app version: ARG BUILD_VERSION=1.0.0-alpha.6
-ARG BUILD_VERSION=3.88.0
+ARG BUILD_VERSION=3.88.1
 ARG BUILD_ARCH=amd64
 RUN mkdir -p /etc/gitea-mirror && echo "${BUILD_VERSION}" >/etc/gitea-mirror/version
 LABEL io.hass.version="${BUILD_VERSION}" \

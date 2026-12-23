@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.88.1
+
+* Clone upstream source with Git inside the Bun build stage so Supervisor BuildKit can build the app.
+
+Source: [upstream release](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.88.0).
+
 ## 3.88.0
 
 * Build the upstream release from source with Bun 1.5.0 to preserve the JavaScript entrypoint and dependencies required by Home Assistant Ingress.
