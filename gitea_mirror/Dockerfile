@@ -14,7 +14,8 @@ FROM docker.io/oven/bun:${BUN_VERSION} AS bun
 FROM bun AS gitea-mirror
 ARG GITEA_MIRROR_VERSION
 WORKDIR /app
-ADD https://github.com/RayLabsHQ/gitea-mirror.git#${GITEA_MIRROR_VERSION} .
+RUN apk add --no-cache git
+RUN git clone --depth 1 --branch "${GITEA_MIRROR_VERSION}" https://github.com/RayLabsHQ/gitea-mirror.git .
 RUN bun install --frozen-lockfile \
     && bun run build \
     && mkdir -p dist/scripts \
