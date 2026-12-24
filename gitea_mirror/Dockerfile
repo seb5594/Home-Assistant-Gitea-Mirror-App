@@ -4,7 +4,7 @@ ARG BUILD_FROM=ghcr.io/seb5594/home-assistant-base:3.25
 # The same version is a Git tag: from 3.88.0 the OCI image no longer contains the JS layout
 # required by the Supervisor ingress wrapper, so build release sources instead.
 # renovate: datasource=docker depName=ghcr.io/raylabshq/gitea-mirror
-ARG GITEA_MIRROR_VERSION=v3.88.0
+ARG GITEA_MIRROR_VERSION=v3.97.1
 # Build and run with the same Alpine (musl) Bun.
 # renovate: datasource=docker depName=docker.io/oven/bun
 ARG BUN_VERSION=1.5.0-alpine
