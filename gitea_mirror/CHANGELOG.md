@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.97.1
+
+* Dependencies: Update ghcr.io/raylabshq/gitea-mirror Docker tag to v3.97.1.
+
+<details>
+<summary>Original upstream changelog</summary>
+
+## Fixes
+
+- **Uploaded files wait for rate limits** (#830). When GitLab or GitHub limits requests, copying uploads now waits instead of failing file after file. If the limit stays, the rest are copied on the next sync.
+- **A failed upload is a warning once** (#852), with the reason and a link. While it keeps failing for the same reason it is logged as info, also after a restart.
+- When a source's rate limit made the app wait longer, some requests still went out too early. They now wait for the longer time, and the log says why when the app stops waiting.
+
+As always, back up your Gitea before upgrading.
+
+**Full changelog**: https://github.com/RayLabsHQ/gitea-mirror/compare/v3.97.0...v3.97.1
+
+Source: [upstream release](https://github.com/RayLabsHQ/gitea-mirror/releases/tag/v3.97.1)
+</details>
+
 ## 3.88.1
 
 * Clone upstream source with Git inside the Bun build stage so Supervisor BuildKit can build the app.
